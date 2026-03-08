@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamFlix - Browse</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: #141414;
+            overflow-x: hidden;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 25%, #0f3460 50%, #e94560 100%);
+        }
+        
+        .hero-overlay {
+            background: linear-gradient(to top, #141414 0%, transparent 50%, transparent 80%, rgba(20,20,20,0.8) 100%);
+        }
+        
+        .row-container {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        
+        .row-container::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .content-card {
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transform-origin: center center;
+        }
+        
+        .content-card:hover {
+            transform: scale(1.3);
+            z-index: 50;
+        }
+        
+        .content-card:first-child:hover {
+            transform-origin: left center;
+        }
+        
+        .content-card:last-child:hover {
+            transform-origin: right center;
+        }
+        
+        .card-info {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .content-card:hover .card-info {
+            opacity: 1;
+        }
+        
+        .gradient-1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .gradient-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .gradient-3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .gradient-4 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .gradient-5 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .gradient-6 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+        .gradient-7 { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); }
+        .gradient-8 { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); }
+        .gradient-9 { background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); }
+        .gradient-10 { background: linear-gradient(135deg, #fad0c4 0%, #ffd1ff 100%); }
+        .gradient-11 { background: linear-gradient(135deg, #ff0844 0%, #ffb199 100%); }
+        .gradient-12 { background: linear-gradient(135deg, #3b41c5 0%, #a981bb 50%, #ffc8a9 100%); }
+        .gradient-13 { background: linear-gradient(135deg, #0c3483 0%, #a2b6df 50%, #6b8cce 100%); }
+        .gradient-14 { background: linear-gradient(135deg, #16222a 0%, #3a6073 100%); }
+        .gradient-15 { background: linear-gradient(135deg, #1f4037 0%, #99f2c8 100%); }
+        
+        .nav-gradient {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, transparent 100%);
+        }
+        
+        .nav-scrolled {
+            background: rgba(20, 20, 20, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .row-fade-left {
+            background: linear-gradient(to right, #141414 0%, transparent 100%);
+        }
+        
+        .row-fade-right {
+            background: linear-gradient(to left, #141414 0%, transparent 100%);
+        }
+        
+        .play-btn {
+            transition: transform 0.2s ease;
+        }
+        
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .category-row {
+            padding-top: 1rem;
+            padding-bottom: 3rem;
+        }
+    </style>
+</head>
+<body class="text-white">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 nav-gradient transition-all duration-300">
+        <div class="flex items-center justify-between px-4 md:px-12 py-4">
+            <div class="flex items-center gap-8">
+                <h1 class="text-2xl md:text-3xl font-bold text-red-600">STREAMFLIX</h1>
+                <ul class="hidden md:flex items-center gap-6 text-sm">
+                    <li><a href="#" class="text-white font-semibold hover:text-gray-300 transition">Home</a></li>
+                    <li><a href="#" class="text-gray-300 hover:text-white transition">TV Shows</a></li>
+                    <li><a href="#" class="text-gray-300 hover:text-white transition">Movies</a></li>
+                    <li><a href="#" class="text-gray-300 hover:text-white transition">New & Popular</a></li>
+                    <li><a href="#" class="text-gray-300 hover:text-white transition">My List</a></li>
+                </ul>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="p-2 hover:text-gray-300 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </button>
+                <button class="p-2 hover:text-gray-300 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                    </svg>
+                </button>
+                <div class="w-8 h-8 rounded bg-gradient-to-br from-red-500 to-yellow-500 cursor-pointer"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="relative h-[85vh] hero-gradient">
+        <div class="absolute inset-0 hero-overlay"></div>
+        <div class="absolute inset-0 flex items-center">
+            <div class="px-4 md:px-12 max-w-2xl mt-20">
+                <span class="inline-flex items-center gap-2 text-lg font-semibold mb-4">
+                    <span class="text-red-500 text-2xl">N</span> SERIES
+                </span>
+                <h1 class="text-4xl md:text-6xl font-extrabold mb-4 leading-tight">Cosmic Odyssey</h1>
+                <div class="flex items-center gap-4 text-sm mb-4">
+                    <span class="text-green-500 font-semibold">98% Match</span>
+                    <span>2024</span>
+                    <span class="border border-gray-500 px-1 text-xs">TV-MA</span>
+                    <span>3 Seasons</span>
+                    <span class="border border-gray-500 px-1 text-xs">HD</span>
+                </div>
+                <p class="text-gray-200 text-base md:text-lg mb-6 line-clamp-3">
+                    In the year 2157, a crew of unlikely heroes embarks on humanity's most ambitious mission yet — 
+                    to discover the origins of a mysterious signal from the edge of the known universe. 
+                    What they find will change everything.
+                </p>
+                <div class="flex items-center gap-3">
+                    <button class="play-btn flex items-center gap-2 bg-white text-black px-6 py-2.5 rounded font-semibold hover:bg-gray-200 transition">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"></path>
+                        </svg>
+                        Play
+                    </button>
+                    <button class="play-btn flex items-center gap-2 bg-gray-500/70 text-white px-6 py-2.5 rounded font-semibold hover:bg-gray-500/50 transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        More Info
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Age Rating Badge -->
+        <div class="absolute bottom-32 right-0 flex items-center">
+            <div class="bg-gray-800/80 border-l-2 border-white px-4 py-1.5">
+                <span class="text-sm">TV-MA</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Rows -->
+    <main class="-mt-32 relative z-10 pb-16">
+        <!-- Trending Now -->
+        <section class="category-row" id="trending">
+            <h2 class="text-xl md:text-2xl font-bold px-4 md:px-12 mb-3">Trending Now</h2>
+            <div class="relative group">
+                <button onclick="scrollRow('trending-row', -1)" class="absolute left-0 top-0 bottom-0 w-12 z-40 row-fade-left flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                </button>
+                <div id="trending-row" class="row-container flex gap-2 px-4 md:px-12 overflow-x-auto scroll-smooth py-4">
+                </div>
+                <button onclick="scrollRow('trending-row', 1)" class="absolute right-0 top-0 bottom-0 w-12 z-40 row-fade-right flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Popular on StreamFlix -->
+        <section class="category-row" id="popular">
+            <h2 class="text-xl md:text-2xl font-bold px-4 md:px-12 mb-3">Popular on StreamFlix</h2>
+            <div class="relative group">
+                <button onclick="scrollRow('popular-row', -1)" class="absolute left-0 top-0 bottom-0 w-12 z-40 row-fade-left flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                </button>
+                <div id="popular-row" class="row-container flex gap-2 px-4 md:px-12 overflow-x-auto scroll-smooth py-4">
+                </div>
+                <button onclick="scrollRow('popular-row', 1)" class="absolute right-0 top-0 bottom-0 w-12 z-40 row-fade-right flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Continue Watching -->
+        <section class="category-row" id="continue">
+            <h2 class="text-xl md:text-2xl font-bold px-4 md:px-12 mb-3">Continue Watching</h2>
+            <div class="relative group">
+                <button onclick="scrollRow('continue-row', -1)" class="absolute left-0 top-0 bottom-0 w-12 z-40 row-fade-left flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                </button>
+                <div id="continue-row" class="row-container flex gap-2 px-4 md:px-12 overflow-x-auto scroll-smooth py-4">
+                </div>
+                <button onclick="scrollRow('continue-row', 1)" class="absolute right-0 top-0 bottom-0 w-12 z-40 row-fade-right flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- New Releases -->
+        <section class="category-row" id="new">
+            <h2 class="text-xl md:text-2xl font-bold px-4 md:px-12 mb-3">New Releases</h2>
+            <div class="relative group">
+                <button onclick="scrollRow('new-row', -1)" class="absolute left-0 top-0 bottom-0 w-12 z-40 row-fade-left flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                </button>
+                <div id="new-row" class="row-container flex gap-2 px-4 md:px-12 overflow-x-auto scroll-smooth py-4">
+                </div>
+                <button onclick="scrollRow('new-row', 1)" class="absolute right-0 top-0 bottom-0 w-12 z-40 row-fade-right flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Action & Adventure -->
+        <section class="category-row" id="action">
+            <h2 class="text-xl md:text-2xl font-bold px-4 md:px-12 mb-3">Action & Adventure</h2>
+            <div class="relative group">
+                <button onclick="scrollRow('action-row', -1)" class="absolute left-0 top-0 bottom-0 w-12 z-40 row-fade-left flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                </button>
+                <div id="action-row" class="row-container flex gap-2 px-4 md:px-12 overflow-x-auto scroll-smooth py-4">
+                </div>
+                <button onclick="scrollRow('action-row', 1)" class="absolute right-0 top-0 bottom-0 w-12 z-40 row-fade-right flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Sci-Fi & Fantasy -->
+        <section class="category-row" id="scifi">
+            <h2 class="text-xl md:text-2xl font-bold px-4 md:px-12 mb-3">Sci-Fi & Fantasy</h2>
+            <div class="relative group">
+                <button onclick="scrollRow('scifi-row', -1)" class="absolute left-0 top-0 bottom-0 w-12 z-40 row-fade-left flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                </button>
+                <div id="scifi-row" class="row-container flex gap-2 px-4 md:px-12 overflow-x-auto scroll-smooth py-4">
+                </div>
+                <button onclick="scrollRow('scifi-row', 1)" class="absolute right-0 top-0 bottom-0 w-12 z-40 row-fade-right flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="px-4 md:px-12 py-12 text-gray-500">
+        <div class="flex gap-4 mb-6">
+            <a href="#" class="hover:text-white transition">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+            </a>
+            <a href="#" class="hover:text-white transition">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm mb-6">
+            <div class="flex flex-col gap-2">
+                <a href="#" class="hover:underline">Audio Description</a>
+                <a href="#" class="hover:underline">Investor Relations</a>
+                <a href="#" class="hover:underline">Legal Notices</a>
+            </div>
+            <div class="flex flex-col gap-2">
+                <a href="#" class="hover:underline">Help Center</a>
+                <a href="#" class="hover:underline">Jobs</a>
+                <a href="#" class="hover:underline">Cookie Preferences</a>
+            </div>
+            <div class="flex flex-col gap-2">
+                <a href="#" class="hover:underline">Gift Cards</a>
+                <a href="#" class="hover:underline">Terms of Use</a>
+                <a href="#" class="hover:underline">Corporate Information</a>
+            </div>
+            <div class="flex flex-col gap-2">
+                <a href="#" class="hover:underline">Media Center</a>
+                <a href="#" class="hover:underline">Privacy</a>
+                <a href="#" class="hover:underline">Contact Us</a>
+            </div>
+        </div>
+        <p class="text-xs">© 2024 StreamFlix, Inc.</p>
+    </footer>
+
+    <script>
+        // Content data
+        const shows = [
+            { title: "Midnight Tales", year: "2024", match: "95%", rating: "TV-MA", duration: "2h 15m", genre: "Horror" },
+            { title: "The Last Kingdom", year: "2023", match: "92%", rating: "TV-14", duration: "1h 45m", genre: "Drama" },
+            { title: "Cyber Dreams", year: "2024", match: "88%", rating: "TV-MA", duration: "2h 30m", genre: "Sci-Fi" },
+            { title: "Ocean's Secret", year: "2023", match: "91%", rating: "PG-13", duration: "1h 58m", genre: "Adventure" },
+            { title: "Dark Matter", year: "2024", match: "97%", rating: "TV-MA", duration: "2h 10m", genre: "Thriller" },
+            { title: "Summer Love", year: "2023", match: "85%", rating: "PG", duration: "1h 40m", genre: "Romance" },
+            { title: "War Zone", year: "2024", match: "93%", rating: "R", duration: "2h 45m", genre: "Action" },
+            { title: "Laugh Track", year: "2023", match: "89%", rating: "TV-14", duration: "1h 30m", genre: "Comedy" },
+            { title: "Ghost Protocol", year: "2024", match: "94%", rating: "TV-MA", duration: "2h 20m", genre: "Mystery" },
+            { title: "Wild Nature", year: "2023", match: "96%", rating: "G", duration: "1h 55m", genre: "Documentary" },
+            { title: "Neon Nights", year: "2024", match: "87%", rating: "TV-MA", duration: "2h 5m", genre: "Drama" },
+            { title: "Speed Racer", year: "2023", match: "90%", rating: "PG-13", duration: "1h 48m", genre: "Action" },
+            { title: "Love Actually", year: "2024", match: "86%", rating: "PG", duration: "2h 0m", genre: "Romance" },
+            { title: "Space Odyssey", year: "2023", match: "98%", rating: "PG-13", duration: "2h 35m", genre: "Sci-Fi" },
+            { title: "Crime Scene", year: "2024", match: "91%", rating: "TV-MA", duration: "1h 50m", genre: "Crime" }
+        ];
+
+        // Generate card HTML
+        function createCard(show, gradientIndex) {
+            const progress = Math.random() > 0.5 ? Math.floor(Math.random() * 80) + 10 : null;
+            return `
+                <div class="content-card flex-shrink-0 w-[200px] md:w-[250px] cursor-pointer rounded overflow-hidden shadow-xl">
+                    <div class="gradient-${(gradientIndex % 15) + 1} h-[120px] md:h-[140px] relative flex items-center justify-center">
+                        <span class="text-white/30 font-bold text-4xl">${show.title.charAt(0)}</span>
+                        ${progress ? `<div class="absolute bottom-0 left-0 right-0 h-1 bg-gray-800"><div class="h-full bg-red-600" style="width: ${progress}%"></div></div>` : ''}
+                    </div>
+                    <div class="card-info bg-zinc-900 p-3">
+                        <div class="flex items-center gap-2 mb-2">
+                            <button class="w-8 h-8 bg-white rounded-full flex items-center justify-center hover:bg-gray-200 transition">
+                                <svg class="w-4 h-4 text-black ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"></path>
+                                </svg>
+                            </button>
+                            <button class="w-8 h-8 border-2 border-gray-400 rounded-full flex items-center justify-center hover:border-white transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                </svg>
+                            </button>
+                            <button class="w-8 h-8 border-2 border-gray-400 rounded-full flex items-center justify-center hover:border-white transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"></path>
+                                </svg>
+                            </button>
+                            <button class="w-8 h-8 border-2 border-gray-400 rounded-full flex items-center justify-center hover:border-white transition ml-auto">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs mb-1">
+                            <span class="text-green-500 font-semibold">${show.match}</span>
+                            <span class="border border-gray-500 px-1">${show.rating}</span>
+                            <span>${show.duration}</span>
+                        </div>
+                        <div class="flex gap-1 text-xs text-gray-400">
+                            <span>${show.genre}</span>
+                            <span>•</span>
+                            <span>${show.year}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Populate rows
+        function populateRow(rowId, startIndex) {
+            const row = document.getElementById(rowId);
+            let cards = '';
+            for (let i = 0; i < 10; i++) {
+                const showIndex = (startIndex + i) % shows.length;
+                cards += createCard(shows[showIndex], startIndex + i);
+            }
+            row.innerHTML = cards;
+        }
+
+        // Initialize rows
+        populateRow('trending-row', 0);
+        populateRow('popular-row', 3);
+        populateRow('continue-row', 6);
+        populateRow('new-row', 9);
+        populateRow('action-row', 12);
+        populateRow('scifi-row', 2);
+
+        // Scroll row function
+        function scrollRow(rowId, direction) {
+            const row = document.getElementById(rowId);
+            const scrollAmount = row.clientWidth * 0.8;
+            row.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+        }
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+                navbar.classList.remove('nav-gradient');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+                navbar.classList.add('nav-gradient');
+            }
+        });
+    </script>
+</body>
+</html>

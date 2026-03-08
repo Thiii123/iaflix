@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">wall flix</string>
+    <string name="title_activity_main">wall flix</string>
+    <string name="package_name">com.wallflix.app</string>
+    <string name="custom_url_scheme">com.wallflix.app</string>
+</resources>
